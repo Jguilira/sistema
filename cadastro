@@ -1,0 +1,20 @@
+
+class Usuario:
+    def __init__(self,nome, email, senha):
+        self.nome = nome
+        self.email = email
+        self.senha = senha
+
+    def cadastro(self,cursor, conexao):
+        cursor.execute("SELECT * FROM usuario WHERE email = %s", (self.email,))
+        if cursor.fetchone():
+            print("Já existe um usuário com este e-mail.")
+            return
+        cursor.execute(
+            "insert into usuario(nome, email, senha) values (%s %s %s)"
+        )
+        conexao.commit()
+        print(f"Usuário cadastrado com sucesso! {self.nome}")
+
+
+    
